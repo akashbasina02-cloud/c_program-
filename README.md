@@ -1,5 +1,10 @@
 # C Programming Practice
 
+<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="C PROGRAMMING: 255 Learning files; 07 Compiled files; 16 Behavior checks"/></a></p>
+
+[![Try: Quick start](https://img.shields.io/badge/Try-Quick%20start-16A085?style=for-the-badge)](#reproducible-validation) [![Inspect: View validation](https://img.shields.io/badge/Inspect-View%20validation-7C3AED?style=for-the-badge)](verify_practice.sh) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/c_program-/actions/runs/53114704689)
+
+
 **255 learning files · C · Programming foundations**
 
 [![C](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white)](Hello%20world%20.c) [![Practice](https://img.shields.io/badge/Focus-Problem%20Solving-0D9488?style=for-the-badge)](#learning-map)
