@@ -16,6 +16,18 @@ A learning archive of C programs and exercise snippets covering arithmetic, cont
 | Strings | [Reverse a String](Reverse%20a%20String), [Camel case word count](Camel%20case%20word%20count) |
 | Matrix exercises | [Matrix Addition](Matrix%20Addition), [Row-wise Sum](Row%20wise%20sum%20of%20a%20matrix) |
 
+## Reproducible validation
+
+On Linux with Bash, GCC (or Clang), GNU `timeout`, awk and sed installed:
+
+```bash
+bash verify_practice.sh
+```
+
+The runner builds seven existing programs independently using C11 and strict warnings, exercising 16 behavior checks with no changes to the historical source. Cases cover zero and negative parity, boundary primes, signed matrix sums, negative maxima, duplicate search values and missing search values. It normalizes output whitespace for comparison, uses temporary executables and bounds each execution.
+
+The tests exercise valid problem inputs only; they do not assert robust handling of arbitrary input. Variable-length array examples require valid positive sizes and compatible C compiler support. Matrix Addition assumes the two given matrix dimensions match; some archived snippets use nonstandard functions such as `strrev` (not covered by this run). The seven-source subset is a reproducible check, not certification of the full 255-file archive.
+
 ## Compile a standalone exercise
 
 Use GCC or Clang. For GCC from a terminal:
