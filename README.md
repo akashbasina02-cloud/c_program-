@@ -1,6 +1,6 @@
 # C Programming Practice
 
-<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="C PROGRAMMING: 255 Learning files; 07 Compiled files; 16 Behavior checks"/></a></p>
+<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="C PROGRAMMING: 255 Learning files; 12 Compiled files; 27 Behavior checks"/></a></p>
 
 [![Try: Quick start](https://img.shields.io/badge/Try-Quick%20start-16A085?style=for-the-badge)](#reproducible-validation) [![Inspect: View validation](https://img.shields.io/badge/Inspect-View%20validation-7C3AED?style=for-the-badge)](verify_practice.sh) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/c_program-/actions/runs/53114704689)
 
@@ -12,6 +12,8 @@
 A learning archive of C programs and exercise snippets covering arithmetic, control flow, loops, arrays, strings and matrices. File count is not a claim that every exercise has been tested or solved correctly.
 
 ## Learning map
+
+[Browse every original exercise in the complete alphabetical index](EXERCISE_INDEX.md). The historical archive paths stay unchanged.
 
 | Area | Representative examples |
 |---|---|
@@ -27,11 +29,22 @@ On Linux with Bash, GCC (or Clang), GNU `timeout`, awk and sed installed:
 
 ```bash
 bash verify_practice.sh
+SANITIZE=1 bash verify_practice.sh
 ```
 
-The runner builds seven existing programs independently using C11 and strict warnings, exercising 16 behavior checks with no changes to the historical source. Cases cover zero and negative parity, boundary primes, signed matrix sums, negative maxima, duplicate search values and missing search values. It normalizes output whitespace for comparison, uses temporary executables and bounds each execution.
+The runner builds twelve existing programs independently using C11 and strict warnings, exercising 27 behavior checks with no changes to the historical source. Cases cover zero and negative parity, boundary primes, signed matrix sums, negative maxima, duplicate search values and missing search values. It normalizes output whitespace for comparison, uses temporary executables and bounds each execution.
 
-The tests exercise valid problem inputs only; they do not assert robust handling of arbitrary input. Variable-length array examples require valid positive sizes and compatible C compiler support. Matrix Addition assumes the two given matrix dimensions match; some archived snippets use nonstandard functions such as `strrev` (not covered by this run). The seven-source subset is a reproducible check, not certification of the full 255-file archive.
+The optional UndefinedBehaviorSanitizer mode passed all 27 checks in GCC as well. It checks for selected runtime undefined behavior on these inputs, not every possible memory bug. The tests exercise valid problem inputs only; they do not assert robust handling of arbitrary input. Variable-length array examples require valid positive sizes and compatible C compiler support. Matrix Addition assumes the two given matrix dimensions match; some archived snippets use nonstandard functions such as `strrev` (not covered by this run). The twelve-source subset is a reproducible check, not certification of the full 255-file archive.
+
+### Complexity of selected verified exercises
+
+| Exercise | Time | Extra space (excluding input/output) |
+| --- | --- | --- |
+| Row and column sums | O(rows × cols) | O(rows × cols), original matrix allocated |
+| Sum of even/odd entries | O(rows × cols) | O(1) |
+| Element search | O(n) | O(n) original array |
+| Maximum/minimum by matching frequency | O(n²) | O(n) original array |
+| Numeric palindrome | O(digits) | O(1) |
 
 ## Compile a standalone exercise
 

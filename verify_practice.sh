@@ -5,9 +5,14 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 compiler="${CC:-gcc}"
+sanitize=()
+if [[ "${SANITIZE:-0}" == 1 ]]; then
+  # UBSan catches undefined behavior on this curated valid-input subset.
+  sanitize=(-fsanitize=undefined -fno-sanitize-recover=undefined)
+fi
 checks=0
 compile() {
-  "$compiler" -x c -std=c11 -Wall -Wextra -Wpedantic "$1" -o "$tmp/$2"
+  "$compiler" -x c -std=c11 -Wall -Wextra -Wpedantic "${sanitize[@]}" "$1" -o "$tmp/$2"
 }
 normalize() {
   awk '{$1=$1; if (NF) print}' ORS=' ' | sed 's/ $//'
@@ -29,6 +34,11 @@ compile "Matrix Addition" matrix
 compile "Maximum of an Array" maximum
 compile "Element search in an Array" search
 compile "Row wise sum of a matrix" rows
+compile "Palindrome" palindrome
+compile "Maximum and Minimum" freq
+compile "Column wise sum of a matrix" columns
+compile "Sum of even and odd elements in a matrix" evens
+compile "Sum of digits in a String" digits
 check hello '' 'Hello World'
 check parity '0\n' 'Even'
 check parity '8\n' 'Even'
@@ -45,4 +55,15 @@ check search '5\n1 2 3 2 4\n2\n' 'True'
 check search '3\n1 2 3\n5\n' 'False'
 check rows '2 3\n1 2 3\n-1 -2 -3\n' '6 -6'
 check rows '1 1\n0\n' '0'
-printf '\nVerified 7 compiled source files; %s passing behavior checks.\n' "$checks"
+check palindrome '0\n' 'Palindrome'
+check palindrome '12321\n' 'Palindrome'
+check palindrome '1234\n' 'Not Palindrome'
+check freq '6\n1 2 2 3 3 3\n' '1 3'
+check freq '2\n5 5\n' '-1'
+check columns '2 3\n1 2 3\n-1 -2 -3\n' '0 0 0'
+check columns '1 3\n3 5 -1\n' '3 5 -1'
+check evens '2 3\n0 1 2 -1 -2 7\n' '0 7'
+check evens '1 1\n-5\n' '0 -5'
+check digits 'abc 12x9\n' '12'
+check digits 'no digits\n' '0'
+printf '\nVerified 12 compiled source files; %s passing behavior checks.\n' "$checks"
